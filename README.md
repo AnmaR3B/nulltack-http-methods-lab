@@ -14,6 +14,8 @@ article *Exploiting Dangerous HTTP Methods in Web Applications* (see [`docs/`](d
 **Author:** Anmar (AnmaR) · **NullTack** — nulltack.com
 **Tested on:** Kali Linux, PHP 8.4 — all six tasks pass; Nmap `http-methods` flags PUT/DELETE/TRACE/PATCH.
 
+![Demo — enumerate, PUT a web shell to RCE, then DELETE](docs/demo.gif)
+
 ![NullTack Dangerous HTTP Methods Lab — dashboard](docs/screenshot-dashboard.png)
 
 ---
