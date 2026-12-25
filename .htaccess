@@ -1,0 +1,16 @@
+# © 2026 NullTack — nulltack.com
+# For authorised use only. See LICENSE.
+#
+# DELIBERATELY INSECURE lab config. This is the misconfiguration students exploit.
+# It leaves dangerous methods enabled and lets api.php receive PATH_INFO.
+# Never use these settings on a real server.
+
+# Let /api.php/<resource> deliver the trailing path to the script.
+AcceptPathInfo On
+
+# Do NOT restrict methods here (the whole point of the lab).
+# A secure server would wrap this in <LimitExcept GET POST> ... Deny.
+
+<IfModule mod_headers.c>
+    Header set X-Lab-Config "NullTack-Vulnerable"
+</IfModule>

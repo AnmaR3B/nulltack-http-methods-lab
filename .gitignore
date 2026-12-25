@@ -1,0 +1,9 @@
+# Runtime artifacts created by students exploiting the lab — never commit these
+uploads/*
+!uploads/.gitkeep
+!uploads/index.html
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp

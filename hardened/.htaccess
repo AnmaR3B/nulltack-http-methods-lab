@@ -1,0 +1,28 @@
+# © 2026 NullTack — nulltack.com
+# For authorised use only. See LICENSE.
+#
+# HARDENED config. This is the fix for Tasks 2-4 in the vulnerable build.
+# Drop these ideas into the real site's config to shut the methods down.
+
+# 1. Allow only the methods the app actually needs. Everything else -> 403.
+<IfModule mod_authz_core.c>
+    <LimitExcept GET POST>
+        Require all denied
+    </LimitExcept>
+</IfModule>
+# Apache 2.2 equivalent:
+#   <LimitExcept GET POST>
+#       Order deny,allow
+#       Deny from all
+#   </LimitExcept>
+
+# 2. Kill TRACE at the server level (real fix lives in httpd.conf: TraceEnable off).
+RewriteEngine On
+RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK)
+RewriteRule .* - [R=405,L]
+
+# 3. Never execute uploaded code. Treat an uploads dir as inert data only.
+#    (Place this in the uploads directory's own config on a real deployment.)
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>
