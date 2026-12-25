@@ -1,9 +1,10 @@
+Author: Anmar (AnmaR)
 © 2026 NullTack — nulltack.com
 All rights reserved.
 
 This software is a deliberately vulnerable training target intended for
 authorised NullTack students and instructors only, run on an isolated local
-machine (XAMPP / localhost).
+machine (XAMPP / localhost) or a private lab network.
 
 - Use it only against systems you own or are explicitly authorised to test.
 - Do not deploy it on any network reachable by other parties.
